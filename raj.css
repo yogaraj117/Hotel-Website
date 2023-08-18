@@ -6,3 +6,7 @@ h1,h2,h3{
     font-size: xx-large;
     background-attachment: black;
 }
+p{
+  font-size: xx-large;
+  color: blue;
+}
