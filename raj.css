@@ -1,7 +1,8 @@
 body{
   background-color: black;
 }
-h1{
+h1,h2{
     color: rgb(5, 137, 252);
     font-size: xx-large;
+    background-attachment: black;
 }
