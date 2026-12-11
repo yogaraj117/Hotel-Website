@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments :: head('Booking confirmed')}"></head>
+<body>
+<header th:replace="~{fragments :: navbar}"></header>
+
+<main class="container narrow">
+    <div class="panel">
+        <h1>Booking confirmed</h1>
+        <p>Thank you, <strong th:text="${booking.guestName}">Guest</strong>. Your reservation reference is
+            <strong th:text="'#' + ${booking.id}">#1</strong>.</p>
+        <dl>
+            <dt>Room</dt>
+            <dd th:text="${booking.room.roomNumber} + ' (' + ${booking.room.type} + ')'">201 (DOUBLE)</dd>
+            <dt>Check-in</dt>
+            <dd th:text="${#temporals.format(booking.checkIn, 'dd MMM yyyy')}">01 Jan 2027</dd>
+            <dt>Check-out</dt>
+            <dd th:text="${#temporals.format(booking.checkOut, 'dd MMM yyyy')}">03 Jan 2027</dd>
+            <dt>Total</dt>
+            <dd>&#8377;<span th:text="${#numbers.formatDecimal(booking.totalPrice, 0, 'COMMA', 0, 'POINT')}">7,000</span></dd>
+            <dt>Status</dt>
+            <dd th:text="${booking.status}">CONFIRMED</dd>
+        </dl>
+        <a class="btn" th:href="@{/}">Back to home</a>
+    </div>
+</main>
+
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

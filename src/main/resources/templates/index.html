@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments :: head('Home')}"></head>
+<body>
+<header th:replace="~{fragments :: navbar}"></header>
+
+<section class="hero">
+    <h1>Find your perfect stay</h1>
+    <form class="search" method="get" th:action="@{/}">
+        <label>Check-in
+            <input type="date" name="checkIn" th:value="${checkIn}">
+        </label>
+        <label>Check-out
+            <input type="date" name="checkOut" th:value="${checkOut}">
+        </label>
+        <button type="submit" class="btn">Search rooms</button>
+    </form>
+</section>
+
+<main class="container">
+    <h2 th:text="${checkIn != null and checkOut != null} ? 'Available rooms' : 'Our rooms'">Our rooms</h2>
+
+    <p class="empty" th:if="${#lists.isEmpty(rooms)}">No rooms are available for those dates.</p>
+
+    <div class="grid">
+        <article class="card" th:each="room : ${rooms}">
+            <span class="badge" th:text="${room.type}">DOUBLE</span>
+            <h3 th:text="'Room ' + ${room.roomNumber}">Room 201</h3>
+            <p th:text="${room.description}">Description</p>
+            <p class="meta">Sleeps <span th:text="${room.capacity}">2</span></p>
+            <p class="price">
+                &#8377;<span th:text="${#numbers.formatDecimal(room.pricePerNight, 0, 'COMMA', 0, 'POINT')}">3,500</span>
+                <small>/ night</small>
+            </p>
+            <a class="btn" th:href="@{/rooms/{id}(id=${room.id}, checkIn=${checkIn}, checkOut=${checkOut})}">View &amp; book</a>
+        </article>
+    </div>
+</main>
+
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "Run GrandStay",
+      "request": "launch",
+      "mainClass": "com.grandstay.GrandStayApplication",
+      "projectName": "grandstay-hotel"
+    },
+    {
+      "type": "java",
+      "name": "Spring Boot-GrandStayApplication<com.grandstay-grandstay-hotel>",
+      "request": "launch",
+      "cwd": "${workspaceFolder}",
+      "mainClass": "com.grandstay.GrandStayApplication",
+      "projectName": "com.grandstay-grandstay-hotel",
+      "args": "",
+      "envFile": "${workspaceFolder}/.env"
+    }
+  ]
+}

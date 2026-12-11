@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments :: head('Something went wrong')}"></head>
+<body>
+<header th:replace="~{fragments :: navbar}"></header>
+
+<main class="container narrow">
+    <section class="panel">
+        <h1 th:text="${status == 404} ? 'Room not found' : 'Something went wrong'">Something went wrong</h1>
+        <p th:text="${status == 404} ? 'We couldn\'t find that page.' : 'An unexpected error occurred.'">
+            We couldn't find that page.
+        </p>
+        <p class="meta" th:if="${status}">
+            Error <span th:text="${status}">404</span>
+            <span th:if="${error}" th:text="'- ' + ${error}">- Not Found</span>
+        </p>
+        <a class="btn" th:href="@{/}">Back to home</a>
+    </section>
+</main>
+
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>
