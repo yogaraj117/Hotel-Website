@@ -1,2 +1,6 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+src/main/resources/templates/** linguist-vendored
+src/main/resources/static/** linguist-vendored
+*.html linguist-detectable=false
+*.css linguist-detectable=false
